@@ -44,7 +44,7 @@ const Home: React.FC = () => {
 
       <div className="card p-4 mb-8">
         <div className="flex flex-col lg:flex-row lg:items-center gap-4">
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <input
@@ -52,7 +52,7 @@ const Home: React.FC = () => {
                 placeholder="搜索活动名称、描述或分类..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="input-field pl-10"
+                className="input-field pl-10 w-full"
               />
               {searchTerm && (
                 <button
@@ -65,8 +65,8 @@ const Home: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <Filter className="w-5 h-5 text-gray-400" />
+          <div className="flex flex-wrap items-center gap-2">
+            <Filter className="w-5 h-5 text-gray-400 flex-shrink-0" />
             <div className="flex flex-wrap gap-2">
               {categories.map((category) => (
                 <button
@@ -82,17 +82,17 @@ const Home: React.FC = () => {
                 </button>
               ))}
             </div>
+            
+            {(searchTerm || selectedCategory !== '全部') && (
+              <button
+                onClick={clearFilters}
+                className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 whitespace-nowrap"
+              >
+                <X className="w-4 h-4" />
+                清除筛选
+              </button>
+            )}
           </div>
-
-          {(searchTerm || selectedCategory !== '全部') && (
-            <button
-              onClick={clearFilters}
-              className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700"
-            >
-              <X className="w-4 h-4" />
-              清除筛选
-            </button>
-          )}
         </div>
       </div>
 

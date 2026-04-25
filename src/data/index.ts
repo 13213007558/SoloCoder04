@@ -50,7 +50,7 @@ export const registrationService = {
     const event = eventService.getEventById(eventId)
     if (!event) return null
     
-    const existingRegistrations = this.getRegistrationsByEventId(eventId)
+    const existingRegistrations = registrationService.getRegistrationsByEventId(eventId)
     const totalRegistered = existingRegistrations.reduce(
       (sum, reg) => sum + reg.numberOfPeople,
       0

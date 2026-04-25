@@ -113,98 +113,104 @@ const MyRegistrations: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">
-          我的报名
-        </h1>
-        <p className="text-gray-600">
-          查看和管理您的活动报名记录
-        </p>
+      {/* 顶部固定部分 */}
+      <div className="mb-6">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            我的报名
+          </h1>
+          <p className="text-gray-600">
+            查看和管理您的活动报名记录
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div className="card p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">总报名数</p>
+                <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
+              </div>
+              <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                <Ticket className="w-5 h-5 text-blue-600" />
+              </div>
+            </div>
+          </div>
+          <div className="card p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">待确认</p>
+                <p className="text-2xl font-bold text-yellow-600">{stats.pending}</p>
+              </div>
+              <div className="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
+                <ClockIcon className="w-5 h-5 text-yellow-600" />
+              </div>
+            </div>
+          </div>
+          <div className="card p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">已确认</p>
+                <p className="text-2xl font-bold text-green-600">{stats.confirmed}</p>
+              </div>
+              <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                <CheckCircle className="w-5 h-5 text-green-600" />
+              </div>
+            </div>
+          </div>
+          <div className="card p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">已取消</p>
+                <p className="text-2xl font-bold text-red-600">{stats.cancelled}</p>
+              </div>
+              <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+                <XCircle className="w-5 h-5 text-red-600" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="card p-4 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-2 overflow-x-auto">
+              <span className="text-sm text-gray-500 flex-shrink-0">筛选：</span>
+              <div className="flex gap-2">
+                {filterOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    onClick={() => setFilterStatus(option.value)}
+                    className={`px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                      filterStatus === option.value
+                        ? 'bg-primary-600 text-white'
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <Link
+              to="/"
+              className="btn-primary inline-flex items-center justify-center"
+            >
+              <Plus className="w-4 h-4 mr-1" />
+              浏览更多活动
+            </Link>
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <p className="text-gray-600">
+            共 <span className="font-semibold text-gray-900">{filteredRegistrations.length}</span> 条报名记录
+          </p>
+        </div>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div className="card p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">总报名数</p>
-              <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
-            </div>
-            <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-              <Ticket className="w-5 h-5 text-blue-600" />
-            </div>
-          </div>
-        </div>
-        <div className="card p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">待确认</p>
-              <p className="text-2xl font-bold text-yellow-600">{stats.pending}</p>
-            </div>
-            <div className="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
-              <ClockIcon className="w-5 h-5 text-yellow-600" />
-            </div>
-          </div>
-        </div>
-        <div className="card p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">已确认</p>
-              <p className="text-2xl font-bold text-green-600">{stats.confirmed}</p>
-            </div>
-            <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-              <CheckCircle className="w-5 h-5 text-green-600" />
-            </div>
-          </div>
-        </div>
-        <div className="card p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">已取消</p>
-              <p className="text-2xl font-bold text-red-600">{stats.cancelled}</p>
-            </div>
-            <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
-              <XCircle className="w-5 h-5 text-red-600" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="card p-4 mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 overflow-x-auto">
-            <span className="text-sm text-gray-500 flex-shrink-0">筛选：</span>
-            <div className="flex gap-2">
-              {filterOptions.map((option) => (
-                <button
-                  key={option.value}
-                  onClick={() => setFilterStatus(option.value)}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
-                    filterStatus === option.value
-                      ? 'bg-primary-600 text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <Link
-            to="/"
-            className="btn-primary inline-flex items-center justify-center"
-          >
-            <Plus className="w-4 h-4 mr-1" />
-            浏览更多活动
-          </Link>
-        </div>
-      </div>
-
-      <div className="mb-4">
-        <p className="text-gray-600">
-          共 <span className="font-semibold text-gray-900">{filteredRegistrations.length}</span> 条报名记录
-        </p>
-      </div>
+      {/* 下部滚动部分 */}
+      <div className="max-h-[calc(100vh-400px)] overflow-y-auto pr-2">
 
       {filteredRegistrations.length > 0 ? (
         <div className="space-y-6">
@@ -401,6 +407,7 @@ const MyRegistrations: React.FC = () => {
           </div>
         </div>
       )}
+      </div>
     </div>
   )
 }
