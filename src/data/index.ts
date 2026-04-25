@@ -69,7 +69,7 @@ export const registrationService = {
       eventLocation: event.location,
       ...formData,
       registeredAt: new Date().toISOString(),
-      status: 'pending',
+      status: 'confirmed',
     }
     
     registrationsData.push(newRegistration)

@@ -209,6 +209,54 @@ const MyRegistrations: React.FC = () => {
         </div>
       </div>
 
+      {/* 取消报名确认模态框 */}
+      {showCancelConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div 
+            className="absolute inset-0 bg-black bg-opacity-50"
+            onClick={() => setShowCancelConfirm(null)}
+          />
+          <div className="relative bg-white rounded-xl shadow-xl max-w-md w-full p-6">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
+              <div className="flex-1">
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">
+                  确认取消报名？
+                </h4>
+                <p className="text-sm text-gray-600 mb-6">
+                  取消报名后，您的名额将被释放给其他用户。此操作无法撤销。
+                </p>
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => handleCancelRegistration(showCancelConfirm)}
+                    disabled={cancellingId !== null}
+                    className="inline-flex items-center px-4 py-2 bg-red-600 hover:bg-red-700 disabled:bg-red-300 text-white text-sm font-medium rounded-lg transition-colors"
+                  >
+                    {cancellingId !== null ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+                        处理中...
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="w-4 h-4 mr-1" />
+                        确认取消
+                      </>
+                    )}
+                  </button>
+                  <button
+                    onClick={() => setShowCancelConfirm(null)}
+                    className="inline-flex items-center px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 text-sm font-medium rounded-lg transition-colors"
+                  >
+                    再想想
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 下部滚动部分 */}
       <div className="max-h-[calc(100vh-400px)] overflow-y-auto pr-2">
 
@@ -333,47 +381,6 @@ const MyRegistrations: React.FC = () => {
                     </div>
                   </div>
                 </div>
-
-                {showCancelConfirm === registration.id && (
-                  <div className="border-t border-gray-100 bg-red-50 p-6">
-                    <div className="flex items-start gap-3">
-                      <AlertCircle className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
-                      <div className="flex-1">
-                        <h4 className="text-sm font-semibold text-red-800 mb-1">
-                          确认取消报名？
-                        </h4>
-                        <p className="text-sm text-red-600 mb-4">
-                          取消报名后，您的名额将被释放给其他用户。此操作无法撤销。
-                        </p>
-                        <div className="flex items-center gap-3">
-                          <button
-                            onClick={() => handleCancelRegistration(registration.id)}
-                            disabled={cancellingId === registration.id}
-                            className="inline-flex items-center px-4 py-2 bg-red-600 hover:bg-red-700 disabled:bg-red-300 text-white text-sm font-medium rounded-lg transition-colors"
-                          >
-                            {cancellingId === registration.id ? (
-                              <>
-                                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
-                                处理中...
-                              </>
-                            ) : (
-                              <>
-                                <XCircle className="w-4 h-4 mr-1" />
-                                确认取消
-                              </>
-                            )}
-                          </button>
-                          <button
-                            onClick={() => setShowCancelConfirm(null)}
-                            className="inline-flex items-center px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 text-sm font-medium rounded-lg transition-colors"
-                          >
-                            再想想
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
             )
           })}

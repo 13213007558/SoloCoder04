@@ -44,7 +44,7 @@ const Home: React.FC = () => {
 
       <div className="card p-4 mb-8">
         <div className="flex flex-col lg:flex-row lg:items-center gap-4">
-          <div className="flex-1 min-w-0">
+          <div className="w-full lg:w-80 xl:w-96 flex-shrink-0">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <input
