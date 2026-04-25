@@ -28,6 +28,7 @@ const MyRegistrations: React.FC = () => {
   const [filterStatus, setFilterStatus] = useState<FilterStatus>('all')
   const [cancellingId, setCancellingId] = useState<string | null>(null)
   const [showCancelConfirm, setShowCancelConfirm] = useState<string | null>(null)
+  const [confirmingId, setConfirmingId] = useState<string | null>(null)
 
   const filteredRegistrations = useMemo(() => {
     if (filterStatus === 'all') return registrations
@@ -87,13 +88,32 @@ const MyRegistrations: React.FC = () => {
       
       const success = registrationService.cancelRegistration(id)
       if (success) {
-        setRegistrations(registrationService.getAllRegistrations())
+        const updatedRegistrations = registrationService.getAllRegistrations()
+        setRegistrations([...updatedRegistrations])
         setShowCancelConfirm(null)
       }
     } catch (error) {
       console.error('取消报名失败:', error)
     } finally {
       setCancellingId(null)
+    }
+  }
+
+  const handleConfirmRegistration = async (id: string) => {
+    setConfirmingId(id)
+    
+    try {
+      await new Promise(resolve => setTimeout(resolve, 500))
+      
+      const success = registrationService.confirmRegistration(id)
+      if (success) {
+        const updatedRegistrations = registrationService.getAllRegistrations()
+        setRegistrations([...updatedRegistrations])
+      }
+    } catch (error) {
+      console.error('确认报名失败:', error)
+    } finally {
+      setConfirmingId(null)
     }
   }
 
@@ -265,6 +285,7 @@ const MyRegistrations: React.FC = () => {
           {filteredRegistrations.map((registration) => {
             const statusConfig = getStatusConfig(registration.status)
             const canCancel = registration.status !== 'cancelled'
+            const canConfirm = registration.status === 'pending'
 
             return (
               <div key={registration.id} className="card overflow-hidden">
@@ -369,15 +390,32 @@ const MyRegistrations: React.FC = () => {
                         提交时间：{formatDateTime(registration.registeredAt)}
                       </p>
                       
-                      {canCancel && (
-                        <button
-                          onClick={() => setShowCancelConfirm(registration.id)}
-                          className="inline-flex items-center px-3 py-1.5 text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors"
-                        >
-                          <Trash2 className="w-4 h-4 mr-1" />
-                          取消报名
-                        </button>
-                      )}
+                      <div className="flex items-center gap-2">
+                        {canConfirm && (
+                          <button
+                            onClick={() => handleConfirmRegistration(registration.id)}
+                            disabled={confirmingId === registration.id}
+                            className="inline-flex items-center px-3 py-1.5 text-sm font-medium text-green-600 hover:text-green-700 hover:bg-green-50 rounded-lg transition-colors"
+                          >
+                            {confirmingId === registration.id ? (
+                              <div className="w-4 h-4 border-2 border-green-600 border-t-transparent rounded-full animate-spin mr-1" />
+                            ) : (
+                              <CheckCircle className="w-4 h-4 mr-1" />
+                            )}
+                            确认报名
+                          </button>
+                        )}
+                        
+                        {canCancel && (
+                          <button
+                            onClick={() => setShowCancelConfirm(registration.id)}
+                            className="inline-flex items-center px-3 py-1.5 text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors"
+                          >
+                            <Trash2 className="w-4 h-4 mr-1" />
+                            取消报名
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

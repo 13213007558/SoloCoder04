@@ -108,6 +108,21 @@ export const registrationService = {
     
     return true
   },
+
+  confirmRegistration: (id: string): boolean => {
+    const registrationIndex = registrationsData.findIndex(reg => reg.id === id)
+    if (registrationIndex === -1) return false
+    
+    const registration = registrationsData[registrationIndex]
+    if (registration.status !== 'pending') return false
+    
+    registrationsData[registrationIndex] = {
+      ...registration,
+      status: 'confirmed',
+    }
+    
+    return true
+  },
 }
 
 export { mockEvents, mockRegistrations }
